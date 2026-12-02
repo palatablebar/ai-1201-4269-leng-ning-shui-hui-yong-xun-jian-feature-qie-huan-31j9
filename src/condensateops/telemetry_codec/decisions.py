@@ -1,6 +1,7 @@
 from ..schema import ContractError, instant, number
 from ..schema import number
 from .contracts import applicable
+from .reconcile import MODE_UNAVAILABLE, reconcile_meters, reports_from_facts
 
 
 def select_reading(report, at, version):
@@ -24,16 +25,34 @@ def evaluate_telemetry(frame, policies):
         return
     sheet = rows[0]
     clock = min(frame.demand.at, instant(frame.demand.telemetry_facts.get('observed_at', frame.demand.at), 'observed_at'))
+    version = frame.meter_profiles.get('telemetry_codec', {}).get('version', 0)
     for ref, entry in list(frame.walk_candidates.items()):
-        value, status = select_reading(entry.telemetry_facts.get('reading'), clock, sheet)
-        if value is not None and value > sheet.values['maximum']:
-            value, status = None, 'range'
-        if value is None:
+        reports = reports_from_facts(entry.telemetry_facts)
+        if reports is None:
+            value, status = select_reading(entry.telemetry_facts.get('reading'), clock, sheet)
+            if value is not None and value > sheet.values['maximum']:
+                value, status = None, 'range'
+            if value is None:
+                frame.reading_exceptions['fallback_telemetry' + '_' + status] += 1
+                value = sheet.values['fallback']
+            score = contribution(value, sheet.values['maximum']) * sheet.weight
+            trace = {'value': round(value, 8), 'source': status, 'rule': sheet.ref, 'version': version}
+            frame.walk_candidates[ref] = entry.vote('recovered_flow', score, feature_view=trace)
+            continue
+
+        # 换表支路：新旧双表先对账，再把唯一的有效流量送入与单表完全相同的打分路径。
+        decision = reconcile_meters(reports, clock, sheet.values)
+        if decision.mode == MODE_UNAVAILABLE:
+            status = decision.failure_status or 'absent'
             frame.reading_exceptions['fallback_telemetry' + '_' + status] += 1
             value = sheet.values['fallback']
+            trace = decision.trace(sheet.ref, version)
+            trace['value'] = round(value, 8)
+            trace['source'] = status
+        else:
+            value = decision.value
+            trace = decision.trace(sheet.ref, version)
         score = contribution(value, sheet.values['maximum']) * sheet.weight
-        trace = {'value': round(value, 8), 'source': status, 'rule': sheet.ref,
-                 'version': frame.meter_profiles.get('telemetry_codec', {}).get('version', 0)}
         frame.walk_candidates[ref] = entry.vote('recovered_flow', score, feature_view=trace)
 
 

@@ -44,6 +44,7 @@ FIELDS = {
     'fallback': lambda value, name: number(value, name, 0, 1_000_000),
     'maximum': lambda value, name: number(value, name, 1e-9, 1_000_000),
     'major': lambda value, name: integer(value, name, 1, 32),
+    'rounding_tolerance': lambda value, name: number(value, name, 0, 1_000_000),
 }
 
 REQUIRED = frozenset(('canonical', 'legacy', 'factor', 'max_age', 'fallback', 'maximum'))

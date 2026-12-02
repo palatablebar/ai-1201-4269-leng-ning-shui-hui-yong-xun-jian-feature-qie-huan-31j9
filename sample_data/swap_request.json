@@ -1,0 +1,16 @@
+{
+  "query": "换表 冷凝回水 复测",
+  "at": 20000,
+  "actor": "operator",
+  "scope": "desk",
+  "limit": 10,
+  "facts": {
+    "planned_liters_h": 50,
+    "branch_area": "focus-b",
+    "walk_at": 20003,
+    "priority_tilt": 0.2,
+    "minimum_depth": 8.0,
+    "max_jitter": 4.0,
+    "min_trial_load": 38.0
+  }
+}

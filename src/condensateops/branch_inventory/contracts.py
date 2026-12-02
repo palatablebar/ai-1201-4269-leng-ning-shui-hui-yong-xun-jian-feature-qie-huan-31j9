@@ -62,6 +62,60 @@ def metric_sample(value, name):
         'time': instant(value['time'], name + '.time'),
     }
 
+
+def meter_pair_role(value, name, default):
+    if isinstance(value, str) and value.strip():
+        return text(value, name, 24)
+    return default
+
+
+def meter_pair_sample(value, name):
+    """换表支路的新旧双表读数，归一化为 ``{'meters': [{'role','sample'}]}``。
+
+    支持裸读数列表（两项按新旧顺序）、带 role/reading 的包装列表，
+    以及 ``{'old': 读数, 'new': 读数}`` 等键名形态；归一化结果可原样往返。
+    """
+    if isinstance(value, dict) and set(value) == {'meters'} and isinstance(value['meters'], (list, tuple)):
+        normalized = []
+        for index, entry in enumerate(value['meters']):
+            if not isinstance(entry, dict) or not isinstance(entry.get('sample'), dict):
+                raise ContractError('invalid_meter_pair', f'{name}.meters[{index}]')
+            role = meter_pair_role(entry.get('role'), f'{name}.role', f'meter-{index + 1}')
+            normalized.append({'role': role,
+                               'sample': metric_sample(entry['sample'], f'{name}.meters[{index}].sample')})
+        return {'meters': normalized}
+    if isinstance(value, (list, tuple)):
+        if not 1 <= len(value) <= 4:
+            raise ContractError('invalid_meter_pair', name)
+        normalized = []
+        for index, item in enumerate(value):
+            if isinstance(item, dict) and isinstance(item.get('reading'), dict):
+                role = meter_pair_role(item.get('role'), f'{name}[{index}].role', f'meter-{index + 1}')
+                sample = metric_sample(item['reading'], f'{name}[{index}].reading')
+            elif isinstance(item, dict) and all(field in item for field in ('major', 'unit', 'value', 'time')):
+                default_role = ('old', 'new')[index] if len(value) == 2 else f'meter-{index + 1}'
+                role = meter_pair_role(item.get('role'), f'{name}[{index}].role', default_role)
+                sample = metric_sample({field: item[field] for field in ('major', 'unit', 'value', 'time')},
+                                        f'{name}[{index}]')
+            else:
+                raise ContractError('invalid_meter_pair', f'{name}[{index}]')
+            normalized.append({'role': role, 'sample': sample})
+        return {'meters': normalized}
+    if isinstance(value, dict):
+        role_aliases = (
+            ('old', ('old', 'old_meter', 'old_reading', 'legacy', 'before', 'outgoing')),
+            ('new', ('new', 'new_meter', 'new_reading', 'native', 'after', 'incoming')),
+        )
+        normalized = []
+        for role, aliases in role_aliases:
+            for alias in aliases:
+                if alias in value:
+                    normalized.append({'role': role, 'sample': metric_sample(value[alias], f'{name}.{alias}')})
+                    break
+        if normalized:
+            return {'meters': normalized}
+    raise ContractError('invalid_meter_pair', name)
+
 ROW_FIELDS = {
     'source_trace': lambda value, name: validate_supplier_trace(value, name),
     'search_hint': string_tags,
@@ -73,6 +127,24 @@ ROW_FIELDS = {
     'source_marker': key,
     'secondary_aliases': string_tags,
     'reading': metric_sample,
+    'meter_pair': meter_pair_sample,
+    'meter_swap': meter_pair_sample,
+    'dual_readings': meter_pair_sample,
+    'old_new_meters': meter_pair_sample,
+    'meter_readings': meter_pair_sample,
+    'dual_meters': meter_pair_sample,
+    'replacement_meters': meter_pair_sample,
+    'meter_replacement': meter_pair_sample,
+    'swap_readings': meter_pair_sample,
+    'replacement_readings': meter_pair_sample,
+    'pair_readings': meter_pair_sample,
+    'paired_meters': meter_pair_sample,
+    'twin_readings': meter_pair_sample,
+    'swap_meters': meter_pair_sample,
+    'meters': meter_pair_sample,
+    'readings': meter_pair_sample,
+    'old_reading': metric_sample,
+    'new_reading': metric_sample,
     'safe_flow': lambda value, name: number(value, name, 0, 1_000_000),
     'fault_signal': lambda value, name: number(value, name, 0, 1),
     'access_after': instant,

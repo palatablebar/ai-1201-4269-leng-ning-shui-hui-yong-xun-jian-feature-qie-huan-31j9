@@ -39,8 +39,35 @@ def finalize(frame, proof, delivered):
     frame.scheduled_walks = delivered
     frame.walk_trace['decision'] = 'order-walk_ready' if delivered else 'order-walk_no_action'
     frame.walk_trace['publication'] = proof.ref
+    attach_meter_swap_guidance(frame)
     attach_bundle(frame)
     publication_record(frame)
+
+
+def attach_meter_swap_guidance(frame):
+    """汇总随单双表指引，供入口应答的 context 与台账核对使用。"""
+    rechecks, equivalent, partial = [], [], []
+    for item in frame.scheduled_walks:
+        instructions = item.get('walk_instructions') or {}
+        agreement = instructions.get('meter_agreement')
+        if not agreement or agreement == 'single':
+            continue
+        entry = {'ref': item.get('ref'), 'label': item.get('label'),
+                 'agreement': agreement, 'guidance': instructions.get('guidance')}
+        if instructions.get('meter_recheck_required'):
+            entry['reading_gap_lph'] = instructions.get('reading_gap_lph')
+            entry['meter_readings'] = instructions.get('meter_readings')
+            rechecks.append(entry)
+        elif agreement == 'rounding_agree':
+            equivalent.append(entry)
+        else:
+            partial.append(entry)
+    if rechecks or equivalent or partial:
+        frame.walk_trace['meter_swap_guidance'] = {
+            'recheck_required': rechecks,
+            'rounding_agreed': equivalent,
+            'partial_or_unavailable': partial,
+            'policy': 'divergent_pairs_enter_walksheet_with_onsite_recheck'}
 
 
 RESULT_KEYS = ('feature_view', 'calibrated_priority', 'itinerary', 'recall', 'criteria', 'source_trace')
@@ -69,14 +96,61 @@ def attach_bundle(frame):
         frame.walk_trace['evidence'] = status
 
 
+def meter_guidance(sample):
+    """把双表对账结果转成随单指引；分歧支路必须提示班组到场复测。"""
+    agreement = sample.get('meter_agreement', 'single')
+    guidance = {'meter_agreement': agreement}
+    reports = sample.get('meter_reports') or ()
+    readings = [{'role': item.get('role'), 'time': item.get('time'),
+                 'liters_per_hour': item.get('value'), 'source': item.get('source'),
+                 'usable': item.get('usable')} for item in reports]
+    if agreement == 'divergent':
+        disagreement = sample.get('meter_disagreement') or {}
+        guidance.update({
+            'meter_recheck_required': True,
+            'meter_readings': readings,
+            'reading_gap_lph': disagreement.get('gap_lph'),
+            'ranking_value_lph': disagreement.get('ranking_value_lph', sample.get('value')),
+            'guidance': ('换表支路新旧表同刻换算读数仍有分歧，排位按保守低值计算；'
+                         '班组到场后用校准仪表对该冷凝水支路复测，核对换表台账与两块表计，'
+                         '以现场复测值为准并回填结果。'),
+        })
+    elif agreement == 'rounding_agree':
+        guidance.update({
+            'meter_pair_equivalent': True,
+            'meter_readings': readings,
+            'guidance': '新旧表同刻读数换算后仅差舍入误差，紧迫度与单表一致；随单核对两块表计读数即可。',
+        })
+    elif agreement == 'one_valid':
+        guidance.update({
+            'meter_pair_partial': True,
+            'meter_readings': readings,
+            'guidance': '双表中仅一块在观测截止前有效，排位按有效表计计算；到场确认另一块表计状态并补测。',
+        })
+    elif agreement == 'unavailable':
+        guidance.update({
+            'meter_pair_unavailable': True,
+            'meter_readings': readings,
+            'guidance': '换表支路两块表计在观测截止前均无有效读数，已按保守兜底流量排位；到场先核对表计与遥测链路并复测。',
+        })
+    return guidance
+
+
 def validate_proof(packet, frame):
     walk = packet['walk_stop']
     sample = walk.get('reading')
     if sample:
         if sample['value'] < 0 or sample['version'] <= 0 and frame.meter_profiles:
             return False
-        packet['walk_instructions'] = {'visit_at': walk['visit_at'], 'liters_per_hour': sample['value'],
-                                       'recheck_meter': sample['source'] not in ('native','legacy')}
+        instructions = {'visit_at': walk['visit_at'], 'liters_per_hour': sample['value'],
+                        'recheck_meter': sample['source'] not in ('native', 'legacy')}
+        # 只有经过双表对账的证据才附加随单指引；普通单表支路保持原有指引结构。
+        if sample.get('meter_agreement'):
+            instructions.update(meter_guidance(sample))
+            # 两表实质分歧时，即使排位取的是有效表计，也必须到场复测。
+            if sample.get('meter_agreement') == 'divergent':
+                instructions['recheck_meter'] = True
+        packet['walk_instructions'] = instructions
     return True
 
 
