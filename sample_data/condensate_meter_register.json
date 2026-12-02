@@ -1,0 +1,473 @@
+{
+  "seed": {
+    "command": "load-baseline",
+    "expected": 0,
+    "reason": "导入当前在用台账",
+    "operations": {
+      "return_pipe_terms": [
+        {
+          "ref": "desk-phrase",
+          "form": "漏点",
+          "expansions": [
+            "冷凝回水"
+          ],
+          "scope": "desk",
+          "priority": 4,
+          "starts": 19700
+        },
+        {
+          "ref": "regional-phrase",
+          "form": "复测",
+          "expansions": [
+            "return-water"
+          ],
+          "scope": "global",
+          "starts": 19720
+        }
+      ],
+      "branch_inventory": [
+        {
+          "ref": "replacement-a",
+          "label": "东楼冷凝回水计量点",
+          "group": "north",
+          "field": "冷凝回水 巡检点。回水 漏点 复测。",
+          "keywords": [
+            "冷凝回水",
+            "巡检点",
+            "return-water"
+          ],
+          "location_code": "focus-a",
+          "starts": 19700,
+          "ends": 20240,
+          "quality": 0.86,
+          "reading": {
+            "major": 1,
+            "unit": "dm3_min",
+            "time": 19992,
+            "value": 1.2
+          },
+          "safe_flow": 135.0,
+          "fault_signal": 0.51,
+          "access_after": 19986,
+          "access_before": 20054,
+          "branch_depth": 8.0,
+          "schedule_minutes": 35.0,
+          "inlet_level": 7.0,
+          "sample_jitter": 4.0,
+          "reading_density": 8.0,
+          "pressure_unit_grade": 2.0,
+          "saturation_limit": 65.0,
+          "backpressure": 8.0,
+          "trial_load": 38.0,
+          "sample_discard": 2.0,
+          "bypass_capacity": 12.0,
+          "incident_rate": 10.0,
+          "joint_margin": 8.0,
+          "tested_valves": 2.0,
+          "water_loss": 6.0,
+          "route_closed": 1.0,
+          "moisture_tolerance": 14.0,
+          "stop_priority": 4.0,
+          "pass_length": 35.0
+        },
+        {
+          "ref": "replacement-b",
+          "label": "连廊阀井复测口",
+          "group": "south",
+          "field": "巡检点 return-water。工作登记更新后生效。",
+          "keywords": [
+            "冷凝回水",
+            "巡检点"
+          ],
+          "location_code": "focus-b",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.76,
+          "reading": {
+            "major": 2,
+            "unit": "liters_h",
+            "time": 19997,
+            "value": 64
+          },
+          "safe_flow": 150,
+          "fault_signal": 0.41,
+          "access_after": 20003,
+          "access_before": 20094,
+          "branch_depth": 9.5,
+          "schedule_minutes": 30.0,
+          "inlet_level": 5.75,
+          "sample_jitter": 3.0,
+          "reading_density": 10.0,
+          "pressure_unit_grade": 2.0,
+          "saturation_limit": 58.75,
+          "backpressure": 6.5,
+          "trial_load": 42.75,
+          "sample_discard": 2.0,
+          "bypass_capacity": 14.25,
+          "incident_rate": 8.25,
+          "joint_margin": 10.0,
+          "tested_valves": 3.0,
+          "water_loss": 4.75,
+          "route_closed": 0.0,
+          "moisture_tolerance": 12.0,
+          "stop_priority": 5.0,
+          "pass_length": 29.5
+        },
+        {
+          "ref": "replacement-c",
+          "label": "宿舍站回水支路",
+          "group": "north",
+          "field": "冷凝回水 巡检点。回水 漏点 复测。",
+          "keywords": [
+            "冷凝回水",
+            "巡检点"
+          ],
+          "location_code": "focus-a",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.59,
+          "reading": {
+            "major": 2,
+            "unit": "liters_h",
+            "time": 20001,
+            "value": 56
+          },
+          "safe_flow": 99.0,
+          "fault_signal": 0.53,
+          "access_after": 19980,
+          "access_before": 20023,
+          "branch_depth": 6.5,
+          "schedule_minutes": 40.0,
+          "inlet_level": 8.25,
+          "sample_jitter": 5.0,
+          "reading_density": 6.0,
+          "pressure_unit_grade": 2.0,
+          "saturation_limit": 71.25,
+          "backpressure": 9.5,
+          "trial_load": 33.25,
+          "sample_discard": 2.0,
+          "bypass_capacity": 9.75,
+          "incident_rate": 11.75,
+          "joint_margin": 6.0,
+          "tested_valves": 1.0,
+          "water_loss": 7.25,
+          "route_closed": 2.0,
+          "moisture_tolerance": 16.0,
+          "stop_priority": 3.0,
+          "pass_length": 40.5
+        },
+        {
+          "ref": "replacement-d",
+          "label": "省表临时接入点",
+          "group": "south",
+          "field": "巡检点 return-water。工作登记更新后生效。",
+          "keywords": [
+            "冷凝回水",
+            "巡检点"
+          ],
+          "location_code": "focus-a",
+          "starts": 20080,
+          "ends": null,
+          "quality": 0.82,
+          "safe_flow": 99.0,
+          "fault_signal": 0.21,
+          "access_after": 20090,
+          "access_before": 20120,
+          "branch_depth": 12.5,
+          "schedule_minutes": 50.0,
+          "inlet_level": 17.0,
+          "sample_jitter": 7.0,
+          "reading_density": 12.0,
+          "pressure_unit_grade": 4.0,
+          "saturation_limit": 100,
+          "backpressure": 12.5,
+          "trial_load": 52.25,
+          "sample_discard": 4.0,
+          "bypass_capacity": 18.75,
+          "incident_rate": 24.0,
+          "joint_margin": 10,
+          "tested_valves": 4.0,
+          "water_loss": 9.75,
+          "route_closed": 2.0,
+          "moisture_tolerance": 30.0,
+          "stop_priority": 6.0,
+          "pass_length": 51.5
+        }
+      ],
+      "telemetry_codec": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "canonical": "liters_h",
+          "legacy": "dm3_min",
+          "factor": 60,
+          "max_age": 65,
+          "fallback": 5,
+          "maximum": 600
+        }
+      ],
+      "reading_freshness": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "low": 2,
+          "high": 150,
+          "margin": 0.2
+        }
+      ],
+      "water_priority": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "field": "fault_signal",
+          "neutral": 0.4,
+          "temperature": 0.25,
+          "ceiling": 0.95
+        }
+      ],
+      "access_windows": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "start_field": "access_after",
+          "end_field": "access_before",
+          "span": 5,
+          "cutoff": 10
+        }
+      ],
+      "walksheet_export": [
+        {
+          "ref": "desk-delivery",
+          "group_cap": 2,
+          "min_score": 0,
+          "starts": 19880
+        }
+      ]
+    }
+  },
+  "demand": {
+    "query": "回水 漏点 复测",
+    "at": 20000,
+    "actor": "operator",
+    "scope": "desk",
+    "limit": 5,
+    "facts": {
+      "planned_liters_h": 50,
+      "branch_area": "focus-b",
+      "walk_at": 20003,
+      "priority_tilt": 0.2,
+      "minimum_depth": 8.0,
+      "max_jitter": 4.0,
+      "min_trial_load": 38.0
+    }
+  },
+  "change": {
+    "command": "revise-operation",
+    "expected": 1,
+    "reason": "特征字段主版本提升，未知和过期读数走保守来源",
+    "operations": {
+      "return_pipe_terms": [
+        {
+          "ref": "desk-phrase",
+          "form": "漏点",
+          "expansions": [
+            "巡检点",
+            "return-water"
+          ],
+          "scope": "desk",
+          "priority": 4,
+          "starts": 19700
+        }
+      ],
+      "branch_inventory": [
+        {
+          "ref": "replacement-b",
+          "label": "连廊阀井复测口",
+          "group": "south",
+          "field": "巡检点 return-water。工作登记更新后生效。",
+          "keywords": [
+            "冷凝回水",
+            "巡检点"
+          ],
+          "location_code": "focus-b",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.94,
+          "reading": {
+            "major": 2,
+            "unit": "liters_h",
+            "time": 19997,
+            "value": 64
+          },
+          "safe_flow": 150,
+          "fault_signal": 0.41,
+          "access_after": 20003,
+          "access_before": 20094,
+          "schedule_minutes": 30.0,
+          "inlet_level": 5.75,
+          "reading_density": 10.0,
+          "pressure_unit_grade": 2.0,
+          "saturation_limit": 58.75,
+          "trial_load": 42.75,
+          "sample_discard": 2.0,
+          "bypass_capacity": 14.25,
+          "incident_rate": 8.25,
+          "joint_margin": 10.0,
+          "tested_valves": 3.0,
+          "water_loss": 4.75,
+          "route_closed": 0.0,
+          "moisture_tolerance": 12.0,
+          "stop_priority": 5.0,
+          "pass_length": 29.5,
+          "sensor_worksheet": {
+            "meter_day": "CND-edition-b",
+            "signed_at": 19998,
+            "observations": {
+              "CND:branch-depth": {
+                "unit": "cm",
+                "quantity": 950.0
+              },
+              "CND:sample-jitter": {
+                "unit": "ms",
+                "quantity": 3000.0
+              },
+              "CND:backpressure": {
+                "unit": "Pa",
+                "quantity": 6500.0
+              }
+            }
+          }
+        },
+        {
+          "ref": "broken-inbound",
+          "label": "验收夹页",
+          "group": "north",
+          "starts": 20005,
+          "ends": 19995
+        },
+        {
+          "ref": "foreign-measurement",
+          "label": "连廊阀井复测口",
+          "group": "south",
+          "field": "巡检点 return-water。工作登记更新后生效。",
+          "keywords": [
+            "冷凝回水",
+            "巡检点"
+          ],
+          "location_code": "focus-b",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.94,
+          "reading": {
+            "major": 2,
+            "unit": "liters_h",
+            "time": 19997,
+            "value": 64
+          },
+          "safe_flow": 150,
+          "fault_signal": 0.41,
+          "access_after": 20003,
+          "access_before": 20094,
+          "schedule_minutes": 30.0,
+          "inlet_level": 5.75,
+          "reading_density": 10.0,
+          "pressure_unit_grade": 2.0,
+          "saturation_limit": 58.75,
+          "trial_load": 42.75,
+          "sample_discard": 2.0,
+          "bypass_capacity": 14.25,
+          "incident_rate": 8.25,
+          "joint_margin": 10.0,
+          "tested_valves": 3.0,
+          "water_loss": 4.75,
+          "route_closed": 0.0,
+          "moisture_tolerance": 12.0,
+          "stop_priority": 5.0,
+          "pass_length": 29.5,
+          "sensor_worksheet": {
+            "meter_day": "CND-edition-b",
+            "signed_at": 19998,
+            "observations": {
+              "CND:branch-depth": {
+                "unit": "unknown-scale-CND",
+                "quantity": 1
+              },
+              "CND:sample-jitter": {
+                "unit": "ms",
+                "quantity": 3000.0
+              },
+              "CND:backpressure": {
+                "unit": "Pa",
+                "quantity": 6500.0
+              }
+            }
+          }
+        }
+      ],
+      "walksheet_export": [
+        {
+          "ref": "desk-delivery",
+          "group_cap": 1,
+          "min_score": 0,
+          "starts": 19880
+        }
+      ],
+      "telemetry_codec": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "canonical": "liters_h",
+          "legacy": "dm3_min",
+          "factor": 60,
+          "max_age": 2,
+          "fallback": 5,
+          "maximum": 600
+        }
+      ]
+    },
+    "withdrawals": {}
+  },
+  "degraded": {
+    "query": "回水 漏点 复测",
+    "at": 20001,
+    "actor": "operator",
+    "scope": "desk",
+    "limit": 5,
+    "facts": {
+      "planned_liters_h": 50,
+      "branch_area": "focus-b",
+      "walk_at": 20003,
+      "priority_tilt": 0.2,
+      "minimum_depth": 8.0,
+      "max_jitter": 4.0,
+      "min_trial_load": 38.0
+    }
+  },
+  "restore": {
+    "command": "restore-prior",
+    "expected": 2,
+    "reason": "恢复上次经核验的发布",
+    "restore": 1
+  },
+  "recheck": {
+    "query": "回水 漏点 复测",
+    "at": 20005,
+    "actor": "operator",
+    "scope": "desk",
+    "limit": 5,
+    "facts": {
+      "planned_liters_h": 50,
+      "branch_area": "focus-b",
+      "walk_at": 20003,
+      "priority_tilt": 0.2,
+      "minimum_depth": 8.0,
+      "max_jitter": 4.0,
+      "min_trial_load": 38.0
+    }
+  }
+}

@@ -1,0 +1,11 @@
+[project]
+name = "condensateops"
+version = "0.1.0"
+description = "冷凝水回用巡检特征切换"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
